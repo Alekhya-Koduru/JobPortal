@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recruiter Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h1>Recruiter Dashboard</h1>
+
+    <h2>Post a New Job</h2>
+
+    <form id="jobForm">
+
+        <input type="text" id="title"
+               placeholder="Job Title" required>
+
+        <input type="text" id="companyName"
+               placeholder="Company Name" required>
+
+        <input type="text" id="location"
+               placeholder="Location" required>
+
+        <textarea id="description"
+                  placeholder="Job Description" required></textarea>
+
+        <input type="number" id="salary"
+               placeholder="Salary" required>
+
+        <input type="text" id="skills"
+               placeholder="Skills" required>
+
+        <input type="text" id="jobType"
+               placeholder="Job Type" required>
+
+        <button type="submit">Post Job</button>
+
+    </form>
+	<hr>
+
+	<h2>My Posted Jobs</h2>
+
+	<div id="myJobs"></div>
+
+    <script src="js/recruiter.js"></script>
+
+</body>
+</html>
