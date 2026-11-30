@@ -66,7 +66,6 @@ public class SecurityConfig {
                     "/",
                     "/index.html",
                     "/login.html",
-                    "/logins.html",
                     "/register.html",
                     "/jobs.html",
                     "/applications.html",
