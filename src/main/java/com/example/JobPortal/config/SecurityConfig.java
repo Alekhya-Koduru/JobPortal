@@ -1,16 +1,19 @@
+
 package com.example.JobPortal.config;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
-import com.example.JobPortal.service.JwtService;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+
 import org.springframework.context.annotation.Bean;
-import com.example.JobPortal.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.example.JobPortal.service.CustomUserDetailsService;
+import com.example.JobPortal.service.JwtService;
 
 @Configuration
 @EnableMethodSecurity
@@ -20,6 +23,7 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
     @Bean
     public DaoAuthenticationProvider authenticationProvider(
             CustomUserDetailsService userDetailsService,
@@ -32,6 +36,7 @@ public class SecurityConfig {
 
         return provider;
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -54,15 +59,32 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-            		.requestMatchers("/users/register").permitAll()
-            		.requestMatchers("/users/login").permitAll()
-            		
+
+                // Public website pages
+                .requestMatchers(
+                    "/",
+                    "/index.html",
+                    "/login.html",
+                    "/register.html"
+                ).permitAll()
+
+                // Public authentication APIs
+                .requestMatchers(
+                    "/users/register",
+                    "/users/login"
+                ).permitAll()
+
+                // Role-based access
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/recruiter-profiles/**").hasRole("RECRUITER")
                 .requestMatchers("/applications/recruiter/**").hasRole("RECRUITER")
+
+                // Static resources
                 .requestMatchers("/**/*.html").permitAll()
                 .requestMatchers("/css/**").permitAll()
                 .requestMatchers("/js/**").permitAll()
+
+                // All other requests require authentication
                 .anyRequest().authenticated()
             )
 
@@ -73,5 +95,4 @@ public class SecurityConfig {
 
         return http.build();
     }
-    
 }
