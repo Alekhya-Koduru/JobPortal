@@ -47,7 +47,8 @@ public class SecurityConfig {
         JwtAuthenticationFilter jwtAuthenticationFilter =
                 new JwtAuthenticationFilter(
                         jwtService,
-                        userDetailsService);
+                        userDetailsService
+                );
 
         http
             .csrf(csrf -> csrf.disable())
@@ -65,7 +66,12 @@ public class SecurityConfig {
                     "/",
                     "/index.html",
                     "/login.html",
-                    "/register.html"
+                    "/logins.html",
+                    "/register.html",
+                    "/jobs.html",
+                    "/applications.html",
+                    "/admin.html",
+                    "/recuiter.html"
                 ).permitAll()
 
                 // Public authentication APIs
@@ -80,9 +86,12 @@ public class SecurityConfig {
                 .requestMatchers("/applications/recruiter/**").hasRole("RECRUITER")
 
                 // Static resources
-                .requestMatchers("/**/*.html").permitAll()
                 .requestMatchers("/css/**").permitAll()
                 .requestMatchers("/js/**").permitAll()
+                .requestMatchers("/images/**").permitAll()
+
+                // Other HTML pages
+                .requestMatchers("/*.html").permitAll()
 
                 // All other requests require authentication
                 .anyRequest().authenticated()
